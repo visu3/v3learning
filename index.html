@@ -1,115 +1,351 @@
-// =========================================================================
-// SAP ARTIFACT STUDY GUIDE - KNOWLEDGE BASE
-// Simply add, edit, or remove blocks in this array to expand your guide.
-// Supports HTML tags like <code>, <pre>, <p>, <ol>, and <ul> for formatting.
-// =========================================================================
+<!DOCTYPE html>
+<html lang="en">
 
-const studyData = [
-  {
-    id: 1,
-    category: "1. The MTA Blueprint",
-    question: "What is the mta.yaml file in SAP CAP? (Technical & ELI5)",
-    answer: `
-      <span class="badge badge-tech">Technical</span>
-      <p>The <code>mta.yaml</code> file is a declarative configuration file adhering to the Multi-Target Application specification. It describes the application's design-time modules (services, applications), runtime infrastructure resources (managed cloud databases, connectivity routers, security tools), and the hard dependencies between them. The deployment engine orchestrates, provisions, binds, and deploys the entire architecture in a single command lifecycle (<code>cf deploy</code>).</p>
-      
-      <span class="badge badge-eli5">ELI5</span>
-      <p>Imagine you are building a <strong>Lego Castle Kit</strong> to sell. Your kit has separate components: brick walls (Database), a motorized drawbridge (Backend Service), and decorative flags (Frontend UI). Without an instruction manual, a buyer just gets a box of loose pieces. The <code>mta.yaml</code> file is that <strong>instruction manual and packing list</strong>. It tells the cloud system exactly what pieces are in the box, how they plug into each other, and which pieces need to be built first.</p>
-    `
-  },
-  {
-    id: 2,
-    category: "1. The MTA Blueprint",
-    question: "Enterprise mta.yaml Production Structural Blueprint Syntax",
-    answer: `
-<pre><code>_schema-version: '3.1'                                      # Blueprint syntax verification standard
-ID: my-cap-enterprise-service                              # Unique CF deployment cloud package identity
-version: 2.4.0                                              # Semantic architecture package release tracking
-description: "Enterprise CAP Engine Deployment Blueprint"  # Administrative platform trace indicator
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAP Enterprise Architecture Master Core</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151f32;
+            --text-color: #f1f5f9;
+            --text-muted: #64748b;
+            --primary: #0284c7;
+            --primary-light: #38bdf8;
+            --accent: #10b981;
+            --border-color: #1e293b;
+            --code-bg: #030712;
+            --touch-padding: 16px;
+        }
 
-parameters:                                                 # Global target platform configuration container
-  enable-parallel-deployments: true                         # Multi-thread resource build compilation flag
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            margin: 0;
+            padding: 12px;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-build-parameters:                                           # Automation build lifecycle controller hook
-  before-all:                                               # Pre-processing compilation directives block
-    - builder: custom                                       # Non-standard script orchestration pipeline hook
-      commands:                                             # Compilation scripts triggered sequentially
-        - npm ci                                            # Isolated locked dependency package mapping
-        - npx cds build --production                        # CAP architecture object metadata transpilation
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
 
-modules:                                                    # Infrastructure deployment container stack definition
-  - name: my-cap-srv                                        # Enterprise API backend runtime service instance name
-    type: nodejs                                            # Container execution runtime framework directive
-    path: gen/srv                                           # Targets built compilation source directories path
-    parameters:                                             # Container instance computational constraints bounds
-      buildpack: nodejs_buildpack                           # BTP standard locked JS buildpack image signature
-      memory: 1024M                                         # Compute RAM barrier configuration allocation 
-      disk-quota: 1024M                                     # Persistent transient cloud workspace disk space
-    requires:                                               # Microservice container dependency binding array
-      - name: my-cap-db                                     # Database connectivity bridge profile association
-      - name: my-cap-uaa                                    # Dynamic identity access policy firewall validation
-    provides:                                               # Inter-module connectivity parameter broadcast map
-      - name: srv-api                                       # Interface routing service descriptor name
-        properties:                                         # Target connection attributes parameters
-          srv-url: \${default-url}                           # Live route string address broadcast mapping
+        header {
+            text-align: center;
+            padding: 20px 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-  - name: my-cap-db-deployer                                # Structural migration management tool module
-    type: hdb                                               # Native HANA Deployment Infrastructure runtime engine
-    path: gen/db                                            # Target mapping table artifact location
-    parameters:                                             # Custom infrastructure configurations property
-      buildpack: nodejs_buildpack                           # Target deployment runner container profile environment
-    requires:                                               # Service layer context connection validation map
-      - name: my-cap-db                                     # Physical target schema container binding link
+        header h1 {
+            color: var(--primary-light);
+            font-size: 1.6rem;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
 
-  - name: my-cap-approuter                                  # Single edge traffic gateway security reverse-proxy
-    type: approuter                                         # Secure static multi-tenant cloud application web router
-    path: app/router                                        # Gateway directory layout navigation reference tracking
-    parameters:                                             # Resource runtime footprint configuration limits
-      memory: 512M                                          # Allocates strict router cluster process memory
-    requires:                                               # Gateway session control dependencies list
-      - name: my-cap-uaa                                    # Authorization server login check token validation
-      - name: srv-api                                       # References shared backend connection channels map
-        group: destinations                                 # Categorizes connectivity strings parameters array
-        properties:                                         # Outlines reverse proxy destination context keys
-          name: srv-api                                     # Dynamic interface routing identification reference
-          url: ~{srv-url}                                   # Captures live computational engine web link paths
-          forwardAuthToken: true                            # Forces JWT transfer downstream to service handlers
+        header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
 
-resources:                                                  # Dynamic enterprise infrastructure resource configuration
-  - name: my-cap-db                                         # Master transactional engine link reference name
-    type: com.sap.xs.hana-cloud                             # Official BTP HANA cloud resource type validation
-    parameters:                                             # Technical database execution configuration schema
-      service: hana                                         # Foundational database technology selector query
-      service-plan: hdi-shared                              # Shared container schema isolation boundary plan
+        /* Fixed Mobile-First Multi-Action Master Button Control Bar */
+        .master-controls {
+            position: sticky;
+            top: 0;
+            background-color: rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 100;
+            padding: 12px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+        }
 
-  - name: my-cap-uaa                                        # Authorization platform bridge reference mapping
-    type: org.cloudfoundry.managed-service                  # Managed cloud platform service lifecycle marker
-    parameters:                                             # Custom platform control variables profile
-      service: xsuaa                                        # Request official SAP security routing license instance
-      service-plan: application                             # Standard application business user engine platform
-      config:                                               # Inner JSON security identity profile schema
-        xsappname: my-cap-enterprise-\${org}-\${space}        # Distinct space space identity target masking parsing
-        tenant-mode: dedicated                              # Static account structural isolation routing mode</code></pre>
-    `
-  },
-  {
-    id: 3,
-    category: "2. Multitenancy & SaaS",
-    question: "What BTP services orchestrate a Multitenant SaaS application architecture?",
-    answer: `
-      <h4>Required Core BTP Services & Roles:</h4>
-      <ul>
-        <li><strong>SaaS Provisioning Registry (<code>saas-registry</code>):</strong> Registers the provider application with the SAP BTP marketplace catalog so consumers can see it. It triggers asynchronous onboarding webhooks when consumers click "Subscribe".</li>
-        <li><strong>XSUAA (<code>tenant-mode: shared</code>):</strong> Establishes cross-tenant identity validation. Allows separate business subaccounts to authenticate against their native identity configurations while connecting to your centralized infrastructure.</li>
-        <li><strong>Service Manager (<code>container-steward</code>):</strong> Acts as an API-driven automation broker that interacts with SAP HANA Cloud to instantly spin up, configure, and isolate dedicated data schemas dynamically for every unique client.</li>
-        <li><strong>HTML5 Applications Repository:</strong> Serves and houses the static compilation frontends (Fiori/React web files) directly to the Approuter to avoid runtime compute overhead.</li>
-      </ul>
-    `
-  },
-  {
-    id: 4,
-    category: "2. Multitenancy & SaaS",
-    question: "Chronological sequence when a customer clicks 'Subscribe'",
-    answer: `
-      <h4>1. Foreground (Consumer Trigger)</h4>
-category: "2. Multitenancy & SaaS",question: "Chronological sequence when a customer clicks 'Subscribe'",answer: `1. Foreground (Consumer Trigger)The consumer administrator enters their local BTP Subaccount Marketplace, finds your app tile, and clicks Create / Subscribe. The status wheels spin, reading "Creation in Progress".2. Background (Orchestration & Provisioning)The global BTP platform validates contract entitlements and issues an HTTP PUT request to your app's MTX Sidecar Container (/mtx/v1/provisioning/tenant).The MTX Sidecar validates the callback security credentials via XSUAA.The MTX Sidecar routes a command to the Service Manager resource.Service Manager contacts SAP HANA Cloud and creates an isolated, encrypted HDI Container (Schema) for the tenant.The MTX Sidecar builds all database components by executing the compiled design-time table layouts into that specific container.The MTX sidecar sends an HTTP 200 OK response back to the platform.3. Access AuthorizationThe consumer cockpit status changes to Subscribed. The consumer administrator assigns local business users to your application's exposed role collection scopes. Users click Go To Application and are safely routed to their tenant-isolated dashboard URL.}, { id: 5, category: "2. Multitenancy & SaaS", question: "SaaS Monetization & External Payment Integration Architecture", answer:SAP BTP orchestrates technical data separation out-of-the-box but does not manage billing ledgers or clear invoices natively. You integrate monetization via two pathways:External Processing Node (Stripe / Chargebee Integration): The client manages subscriptions via credit card forms on your public marketing domain. Upon confirmation, your engine calls the internal BTP Core API endpoints to execute the cloud subscription script. If a ledger defaults, your automation sends a decommissioning webhook to tear down or freeze the customer's remote HDI database container instance automatically.SAP Corporate App Store: Approved enterprise partner listings handle settlement using SAP contract frameworks. The monetization channel wires purchases directly into immediate platform entitlements, updating client subaccounts with zero manual intermediary intervention required.}, { id: 6, category: "3. Database Layer & Hybrid Integration", question: "What is an HDI Container, where does it live, and what does it solve?", answer:What it is:An HDI Container (HANA Deployment Infrastructure) is a cryptographically isolated database schema workspace containing its own tables, views, and structural constraints, paired with automatically generated restricted technical users who hold exclusive rights to that schema.Where it lives:It lives physically inside the memory and disk architecture of an SAP HANA Cloud database instance. In a multi-tenant SaaS architecture, the SaaS Provider pays for and operates one central SAP HANA Cloud database, and every client subscription automatically carves out a new isolated HDI container inside that single central system.Problems Solved:Namespace Conflicts: Multiple tenants can use the exact same table names (e.g., Orders) without collision because they are fully separated by container schemas.Data Security: Cryptographic isolation prevents database queries or security breaches in one tenant schema from crossing over to read another tenant's schema.Clean Lifecycle Erasure: If a customer terminates their subscription, deleting the HDI container completely sweeps away all traces of that customer's data immediately without manual script cleanups.}, { id: 7, category: "3. Database Layer & Hybrid Integration", question: "Connecting Cloud Apps to S/4HANA Public vs. Private Cloud & On-Premise", answer:Scenario A: S/4HANA Private Cloud / On-Premise (Behind Firewall)Manual Pre-requisites (Customer Side):Install the SAP Cloud Connector (SCC) agent software inside the private on-premise local data center.Map the internal physical host and ERP ports, exposing specific OData API services to BTP.Establish a secure outbound TLS tunnel linking the Cloud Connector to the consumer BTP Subaccount location ID.Manual Post-requisites (Provider Side):Configure an SAP Destination in the BTP control cockpit pointing to the virtual host location ID, setting Proxy Type to OnPremise. The CAP code connects to this destination via standard API client commands.Scenario B: S/4HANA Public Cloud (Internet-Accessible)Manual Pre-requisites (Customer Side):Log into S/4HANA Public Cloud and create a Communication Arrangement (e.g., SAP_COM_0008).Generate secure system authorization credentials and copy the public HTTPS OData endpoint URL.Manual Post-requisites (Provider Side):Create a standard internet BTP Destination holding those access credentials and endpoint URLs for the CAP backend to call over the web.}, { id: 8, category: "4. Gateway Layer & Approuter", question: "Approuter Roles, Responsibilities, and the mechanics of target: $1", answer:Core Responsibilities:Central Reverse Proxy: Acts as the single public access point for web requests, routing paths to backend services or frontend storage repos, which completely avoids browser CORS conflicts.Authentication Client: Intercepts unauthenticated incoming requests, redirects them to the XSUAA login provider page, captures the returned OAuth JSON Web Token (JWT), and injects that token into headers for downstream microservices.Session Manager: Issues lightweight secure cookies (JSESSIONID) to the client browser while mapping those cookies to highly sensitive security JWT tokens inside its memory cache.Tenant Path Parsing: Evaluates incoming URLs against a regular expression pattern to parse tenant subdomains and enforce identity isolation.What is "target": "$1" inside xs-app.json?It is a URL path rewrite rule driven by regex capture groups. The symbol $1 references the text matched inside the first set of matching routing parentheses (.*) defined within the source property. It acts to strip away routing path prefixes (like slicing away /api/) before passing a clean rewritten endpoint route down to the backend application container.}, { id: 9, category: "5. Frontend Mobile Lifecycles", question: "Fiori Web App vs. React Native Architecture Lifecycles", answer:}, { id: 10, category: "5. Frontend Mobile Lifecycles", question: "How do React Native apps handle full offline data synchronization?", answer:Local Data Storage: The React Native app embeds an internal client-side database runtime engine (such as SQLite or WatermelonDB) inside the mobile app bundle.Offline Queue Execution: When a user loses all network signal, database modifications are committed straight to the local SQLite database layer, tagging records with a status flag like "Pending_Sync". The UI responds immediately.Delta Sync Pipeline: Once network connectivity is recovered, the app utilizes the SAP Mobile Services SDK to package all offline changes into a structured delta payload bundle. This bundle is transmitted to the Mobile Services gateway on BTP, which passes it down to the CAP backend to write updates to the central HANA database and trigger background updates to any connected S/4HANA systems.}, { id: 11, category: "6. Advanced Tenant Customization", question: "SaaS Extensibility: Designing Multi-Tenant DB, SRV, and UI Customizations", answer:The absolute rule of enterprise SaaS engineering is: Never modify core base source code for a single customer. You handle variations dynamically:1. Database Extensibility (/db)You use CDS Aspects and the CAP MTX engine. Extensions are written in minor customer-specific delta files. When compiled, the MTX engine executes a localized table alteration schema update (extend entity) exclusively within that client's private database HDI container. Other client schemas remain completely clean.2. Service Logic Customization (/srv)You use Tenant-Conditioned Hooks and feature toggles inside your Node.js event lifecycle execution streams. The code intercepts requests, reads the tenant ID out of the JWT token, and uses conditional routing or dynamic file loading to execute custom rules:this.before('CREATE', Orders, async (req) => {if (req.tenant === 'customer-a-zone') {return executeCustomerASpecificLogic(req);}});3. Frontend Application Customization (/app)SAP Fiori: Utilizes SAPUI5 Flexibility. Layout, column positioning, and field label modifications are saved as delta metadata JSON layers inside the BTP UI Flexibility Service. The app loads identical core code for everyone but merges the client's custom layout adjustments dynamically in the browser window.Custom React Web/Native: Built using Data-Driven UI Engine UI design. The app reads a configuration JSON payload profile from the CAP backend on startup (e.g., { "theme": "dark-blue", "showMedicalFields": true }) and uses conditional rendering elements to adapt the UI look and feel automatically.`}];
+        .master-btn {
+            padding: var(--touch-padding);
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.1s ease;
+            text-align: center;
+            box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+        }
+
+        .master-btn:active {
+            opacity: 0.7;
+        }
+
+        .btn-show-all {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-hide-all {
+            background-color: #334155;
+            color: #cbd5e1;
+        }
+
+        .section-header {
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 30px 0 15px 4px;
+            padding-left: 10px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .qa-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+            overflow: hidden;
+        }
+
+        .question-trigger {
+            padding: var(--touch-padding);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .question-trigger:active {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            padding-right: 12px;
+            color: #f8fafc;
+        }
+
+        .item-action-btn {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--primary-light);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            pointer-events: none;
+            /* Let the trigger div capture the touch/click event */
+        }
+
+        .answer-panel {
+            display: none;
+            padding: var(--touch-padding);
+            border-top: 1px solid var(--border-color);
+            background-color: rgba(0, 0, 0, 0.15);
+            font-size: 0.95rem;
+        }
+
+        .answer-panel.is-visible {
+            display: block;
+        }
+
+        /* Typography & Custom Markdown Code Render Optimization */
+        h4 {
+            color: var(--primary-light);
+            margin: 16px 0 8px 0;
+            font-size: 1rem;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            color: #cbd5e1;
+        }
+
+        ul,
+        ol {
+            padding-left: 20px;
+            margin: 0 0 14px 0;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        code {
+            font-family: ui-monospace, monospace;
+            background-color: var(--code-bg);
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #f472b6;
+            font-size: 0.85em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 12px 0;
+            -webkit-overflow-scrolling: touch;
+            /* Fast scroll acceleration on iOS browsers */
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin: 6px 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .badge-tech {
+            background-color: rgba(2, 132, 199, 0.2);
+            color: var(--primary-light);
+            border: 1px solid rgba(2, 132, 199, 0.4);
+        }
+
+        .badge-eli5 {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--accent);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.85rem;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid var(--border-color);
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: var(--primary-light);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>SAP Cloud Architecture Master Core</h1>
+            <p>Dynamic Mobile Reference Engine</p>
+        </header>
+
+        <!-- Master Visibility Controls Box Area -->
+        <div class="master-controls">
+            <button class="master-btn btn-show-all" onclick="toggleAllPanels(true)">Show All Answers</button>
+            <button class="master-btn btn-hide-all" onclick="toggleAllPanels(false)">Hide All Answers</button>
+        </div>
+
+        <!-- Target Render Container where the engine feeds the array contents -->
+        <div id="dynamic-study-guide-target"></div>
+    </div>
+
+    <!-- 1. First load the clean question library data structure source -->
+    <script src="data.js"></script>
+
+    <!-- 2. Execute target element dynamic parsing engine logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            renderStudyGuide();
+        });
+
+        function renderStudyGuide() {
+            const container = document.getElementById("dynamic-study-guide-target");
+            if (!container || typeof studyData === 'undefined') return;
+
+            let currentCategory = "";
+            let generatedHtml = "";
+
+            studyData.forEach(item => {
+                // If a new structural block header grouping is detected, inject a new division label row
+                if (item.category !== currentCategory) {
+                    currentCategory = item.category;
+                    generatedHtml += `<div class="section-header">${currentCategory}</div>`;
+                }
+
+                // Append card blocks layout, keeping panels locked by default
+                generatedHtml += `
+                    <div class="qa-card">
+                        <div class="question-trigger" onclick="toggleIndividualPanel(this)">
+                            <div class="question-text">${item.question}</div>
+                            <button class="item-action-btn">View</button>
+                        </div>
+                        <div class="answer-panel">
+                            ${item.answer}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = generatedHtml;
+        }
+
+        // Handles specific row touch expansions
+        function toggleIndividualPanel(triggerElement) {
+            const panel = triggerElement.nextElementSibling;
+            const btn = triggerElement.querySelector('.item-action-btn');
+
+            if (panel.classList.contains('is-visible')) {
+                panel.classList.remove('is-visible');
+                btn.textContent = 'View';
+                btn.style.backgroundColor = 'rgba(56, 189, 248, 0.1)';
+            } else {
+                panel.classList.add('is-visible');
+                btn.textContent = 'Close';
+                btn.style.backgroundColor = 'var(--border-color)';
+            }
+        }
+
+        // Global master toggler control overrides
+        function toggleAllPanels(shouldShowAll) {
+            const panels = document.querySelectorAll('.answer-panel');
+            const btns = document.querySelectorAll('.item-action-btn');
+
+            panels.forEach((panel, index) => {
+                if (shouldShowAll) {
+                    panel.classList.add('is-visible');
+                    btns[index].textContent = 'Close';
+                    btns[index].style.backgroundColor = 'var(--border-color)';
+                } else {
+                    panel.classList.remove('is-visible'); btns[index].textContent = 'View'; btns[index].style.backgroundColor = 'rgba(56, 189, 248, 0.1)';
+                }
+            });
+        }
