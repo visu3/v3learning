@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAP Enterprise Architecture Master Core</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151f32;
+            --text-color: #f1f5f9;
+            --text-muted: #64748b;
+            --primary: #0284c7;
+            --primary-light: #38bdf8;
+            --accent: #10b981;
+            --border-color: #1e293b;
+            --code-bg: #030712;
+            --touch-padding: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            margin: 0;
+            padding: 12px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            color: var(--primary-light);
+            font-size: 1.6rem;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Fixed Mobile-First Multi-Action Master Button Control Bar */
+        .master-controls {
+            position: sticky;
+            top: 0;
+            background-color: rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 100;
+            padding: 12px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+        }
+
+        .master-btn {
+            padding: var(--touch-padding);
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.1s ease;
+            text-align: center;
+            box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+        }
+
+        .master-btn:active {
+            opacity: 0.7;
+        }
+
+        .btn-show-all {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-hide-all {
+            background-color: #334155;
+            color: #cbd5e1;
+        }
+
+        .section-header {
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 30px 0 15px 4px;
+            padding-left: 10px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .qa-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+            overflow: hidden;
+        }
+
+        .question-trigger {
+            padding: var(--touch-padding);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .question-trigger:active {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            padding-right: 12px;
+            color: #f8fafc;
+        }
+
+        .item-action-btn {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--primary-light);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            pointer-events: none;
+            /* Let the trigger div capture the touch/click event */
+        }
+
+        .answer-panel {
+            display: none;
+            padding: var(--touch-padding);
+            border-top: 1px solid var(--border-color);
+            background-color: rgba(0, 0, 0, 0.15);
+            font-size: 0.95rem;
+        }
+
+        .answer-panel.is-visible {
+            display: block;
+        }
+
+        /* Typography & Custom Markdown Code Render Optimization */
+        h4 {
+            color: var(--primary-light);
+            margin: 16px 0 8px 0;
+            font-size: 1rem;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            color: #cbd5e1;
+        }
+
+        ul,
+        ol {
+            padding-left: 20px;
+            margin: 0 0 14px 0;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        code {
+            font-family: ui-monospace, monospace;
+            background-color: var(--code-bg);
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #f472b6;
+            font-size: 0.85em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 12px 0;
+            -webkit-overflow-scrolling: touch;
+            /* Fast scroll acceleration on iOS browsers */
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin: 6px 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .badge-tech {
+            background-color: rgba(2, 132, 199, 0.2);
+            color: var(--primary-light);
+            border: 1px solid rgba(2, 132, 199, 0.4);
+        }
+
+        .badge-eli5 {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--accent);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.85rem;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid var(--border-color);
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: var(--primary-light);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>SAP Cloud Architecture Master Core</h1>
+            <p>Dynamic Mobile Reference Engine</p>
+        </header>
+
+        <!-- Master Visibility Controls Box Area -->
+        <div class="master-controls">
+            <button class="master-btn btn-show-all" onclick="toggleAllPanels(true)">Show All Answers</button>
+            <button class="master-btn btn-hide-all" onclick="toggleAllPanels(false)">Hide All Answers</button>
+        </div>
+
+        <!-- Target Render Container where the engine feeds the array contents -->
+        <div id="dynamic-study-guide-target"></div>
+    </div>
+
+    <!-- 1. First load the clean question library data structure source -->
+    <script src="data.js"></script>
+
+    <!-- 2. Execute target element dynamic parsing engine logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            renderStudyGuide();
+        });
+
+        function renderStudyGuide() {
+            const container = document.getElementById("dynamic-study-guide-target");
+            if (!container || typeof studyData === 'undefined') return;
+
+            let currentCategory = "";
+            let generatedHtml = "";
+
+            studyData.forEach(item => {
+                // If a new structural block header grouping is detected, inject a new division label row
+                if (item.category !== currentCategory) {
+                    currentCategory = item.category;
+                    generatedHtml += `<div class="section-header">${currentCategory}</div>`;
+                }
+
+                // Append card blocks layout, keeping panels locked by default
+                generatedHtml += `
+                    <div class="qa-card">
+                        <div class="question-trigger" onclick="toggleIndividualPanel(this)">
+                            <div class="question-text">${item.question}</div>
+                            <button class="item-action-btn">View</button>
+                        </div>
+                        <div class="answer-panel">
+                            ${item.answer}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = generatedHtml;
+        }
+
+        // Handles specific row touch expansions
+        function toggleIndividualPanel(triggerElement) {
+            const panel = triggerElement.nextElementSibling;
+            const btn = triggerElement.querySelector('.item-action-btn');
+
+            if (panel.classList.contains('is-visible')) {
+                panel.classList.remove('is-visible');
+                btn.textContent = 'View';
+                btn.style.backgroundColor = 'rgba(56, 189, 248, 0.1)';
+            } else {
+                panel.classList.add('is-visible');
+                btn.textContent = 'Close';
+                btn.style.backgroundColor = 'var(--border-color)';
+            }
+        }
+
+        // Global master toggler control overrides
+        function toggleAllPanels(shouldShowAll) {
+            const panels = document.querySelectorAll('.answer-panel');
+            const btns = document.querySelectorAll('.item-action-btn');
+
+            panels.forEach((panel, index) => {
+                if (shouldShowAll) {
+                    panel.classList.add('is-visible');
+                    btns[index].textContent = 'Close';
+                    btns[index].style.backgroundColor = 'var(--border-color)';
+                } else {
+                    panel.classList.remove('is-visible'); btns[index].textContent = 'View'; btns[index].style.backgroundColor = 'rgba(56, 189, 248, 0.1)';
+                }
+            });
+        }
